@@ -1,0 +1,13 @@
+s01_undeclared.src:8:5: semantic error: undeclared identifier 'scoped_var'
+    a = scoped_var + 2;     // error: 'scoped_var' is out of scope here
+        ^
+  hint: declare 'scoped_var' before using it
+s01_undeclared.src:9:15: semantic error: undeclared identifier 'ghost'
+    missing = a + ghost;    // errors: 'missing' and 'ghost' were never declared
+                  ^
+  hint: declare 'ghost' before using it
+s01_undeclared.src:9:1: semantic error: undeclared identifier 'missing'
+    missing = a + ghost;    // errors: 'missing' and 'ghost' were never declared
+    ^
+  hint: declare 'missing' first, e.g. 'int missing;'
+compilation failed in the semantic phase (3 error(s))

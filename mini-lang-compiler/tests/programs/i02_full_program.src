@@ -1,0 +1,52 @@
+// i02_full_program.src: Fibonacci sequence, GCD, and 3-level cross-type shadowing.
+int a;
+int b;
+int step;
+int next;
+int x;
+int y;
+
+// 1. Print first 8 Fibonacci numbers: 0 1 1 2 3 5 8 13
+a = 0;
+b = 1;
+step = 0;
+while (step < 8) {
+    print(a);
+    next = a + b;
+    a = b;
+    b = next;
+    step = step + 1;
+}
+
+// 2. Shadowing 3 levels deep (including inner type change int -> bool -> int) + GCD
+x = 1;
+{
+    int x;
+    x = 12;
+    print(x);               // expected: 12
+
+    y = 20;
+    while (y != 0) {
+        int rem;
+        rem = x % y;
+        x = y;
+        y = rem;
+    }
+
+    {
+        int x;
+        x = 8;
+        print(x);           // expected: 8
+        {
+            bool x;
+            x = true;
+            print(x);       // expected: true
+            if (x) {
+                int x;
+                x = 100;
+                print(x);   // expected: 100
+            }
+        }
+    }
+}
+print(x);                   // expected: 1 (outer x preserved)

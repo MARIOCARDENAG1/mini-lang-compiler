@@ -1,0 +1,32 @@
+program      -> stmt_list EOF
+stmt_list    -> stmt stmt_list | epsilon
+stmt         -> declaration | assignment | while_stmt | if_stmt | print_stmt | block
+declaration  -> type IDENTIFIER ;
+type         -> int | bool
+assignment   -> IDENTIFIER = expression ;
+while_stmt   -> while ( expression ) block
+if_stmt      -> if ( expression ) block else_part
+else_part    -> else else_body | epsilon
+else_body    -> block | if_stmt
+print_stmt   -> print ( expression ) ;
+block        -> { stmt_list }
+
+expression   -> or_expr
+or_expr      -> and_expr or_tail
+or_tail      -> || and_expr or_tail | epsilon
+and_expr     -> eq_expr and_tail
+and_tail     -> && eq_expr and_tail | epsilon
+eq_expr      -> rel_expr eq_tail
+eq_tail      -> eq_op rel_expr eq_tail | epsilon
+eq_op        -> == | !=
+rel_expr     -> add_expr rel_tail
+rel_tail     -> rel_op add_expr rel_tail | epsilon
+rel_op       -> < | <= | > | >=
+add_expr     -> mul_expr add_tail
+add_tail     -> add_op mul_expr add_tail | epsilon
+add_op       -> + | -
+mul_expr     -> unary mul_tail
+mul_tail     -> mul_op unary mul_tail | epsilon
+mul_op       -> * | / | %
+unary        -> ! unary | - unary | primary
+primary      -> NUMBER | true | false | IDENTIFIER | ( expression )

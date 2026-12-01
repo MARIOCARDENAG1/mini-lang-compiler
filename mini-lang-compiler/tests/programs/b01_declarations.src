@@ -1,0 +1,10 @@
+// b01_declarations.src: Default values for int (0) and bool (false) declarations.
+int a;
+int b;
+bool flag;
+bool ready;
+
+print(a);       // expected: 0
+print(b);       // expected: 0
+print(flag);    // expected: false
+print(ready);   // expected: false

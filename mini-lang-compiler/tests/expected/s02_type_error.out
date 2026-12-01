@@ -1,0 +1,8 @@
+s02_type_error.src:4:1: semantic error: type mismatch: cannot assign a bool value to 'n' of type int
+s02_type_error.src:5:1: semantic error: type mismatch: cannot assign an int value to 'b' of type bool
+s02_type_error.src:6:7: semantic error: operator '*' expects int operands, but the left side is bool
+s02_type_error.src:7:8: semantic error: while condition must be bool, but it is int
+    while (n) {
+           ^
+  hint: use a comparison, e.g. (x != 0)
+compilation failed in the semantic phase (4 error(s))

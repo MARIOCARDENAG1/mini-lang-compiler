@@ -1,0 +1,7 @@
+// x03_duplicate_declaration.src: Duplicate declarations in global and nested scopes.
+int count;
+bool count;
+{
+    int local_v;
+    int local_v;
+}

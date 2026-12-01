@@ -1,0 +1,9 @@
+// s01_undeclared.src: Never-declared identifier and out-of-scope block access.
+int a;
+a = 5;
+{
+    int scoped_var;
+    scoped_var = a + 1;
+}
+a = scoped_var + 2;     // error: 'scoped_var' is out of scope here
+missing = a + ghost;    // errors: 'missing' and 'ghost' were never declared

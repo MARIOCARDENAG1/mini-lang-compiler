@@ -1,0 +1,26 @@
+digraph MiniLangPipeline {
+    rankdir=LR;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#F5F7FA", color="#334155"];
+    edge [fontname="Helvetica", fontsize=9, color="#334155"];
+
+    src [label="program.src\nsource text", shape=note, fillcolor="#FFFFFF"];
+    lex [label="1. Scanner\nsrc/lexer\nregex, longest match"];
+    par [label="2. Parser\nsrc/parser\nrecursive descent, LL(1)", fillcolor="#E2E8F0"];
+    sem [label="3. Semantic Analyzer\nsrc/semantics\nscopes, symbol table, R1-R4", fillcolor="#E2E8F0"];
+    ir  [label="4. TAC Generator\nsrc/ir\ntemps, labels, short-circuit, CFG"];
+    vm  [label="5. TAC Interpreter\nsrc/runtime\npc + memory, C-div, step limit"];
+    out [label="output.txt\nprogram output", shape=note, fillcolor="#FFFFFF"];
+    diag [label="Shared Diagnostics (src/common)\nphase · line:col · message · hint (fail-fast)", style="dashed,filled", fillcolor="#FFFBEB", color="#B45309"];
+
+    src -> lex;
+    lex -> par [label="tokens.json"];
+    par -> sem [label="ast.json"];
+    sem -> ir  [label="semantic.json"];
+    ir  -> vm  [label="program.tac\ncfg.txt"];
+    vm  -> out;
+
+    lex -> diag [style=dashed];
+    par -> diag [style=dashed];
+    sem -> diag [style=dashed];
+    vm  -> diag [style=dashed];
+}

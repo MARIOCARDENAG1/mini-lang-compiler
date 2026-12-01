@@ -1,0 +1,9 @@
+int n;
+bool b;
+// s02_type_error.src: Type mismatches in assignments, operators, and while guard
+n = true;
+b = 42;
+n = b * 2;
+while (n) {
+    n = n - 1;
+}

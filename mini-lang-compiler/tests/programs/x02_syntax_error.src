@@ -1,0 +1,6 @@
+// x02_syntax_error.src: Three syntax errors recovered in a single parser run.
+int x
+int y;
+y 10;
+if (y > 0)
+    print(y);

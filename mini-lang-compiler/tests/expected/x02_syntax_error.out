@@ -1,0 +1,13 @@
+x02_syntax_error.src:3:1: syntax error: expected ';' after variable declaration, found 'int'
+    int y;
+    ^
+  hint: terminate declarations with ';'
+x02_syntax_error.src:4:3: syntax error: expected '=' in assignment statement, found '10'
+    y 10;
+      ^
+  hint: use 'x = expr;' to assign
+x02_syntax_error.src:6:5: syntax error: expected '{' to open block, found 'print'
+    print(y);
+    ^
+  hint: control-flow bodies require '{ ... }'
+compilation failed in the syntax phase (3 error(s))

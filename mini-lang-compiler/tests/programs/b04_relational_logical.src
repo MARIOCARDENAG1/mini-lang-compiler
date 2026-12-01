@@ -1,0 +1,26 @@
+// b04_relational_logical.src: Comparisons, boolean operators, and precedence.
+int x;
+int y;
+bool res;
+
+x = 5;
+y = 8;
+
+res = x < y;
+print(res);     // expected: true
+
+res = x >= y;
+print(res);     // expected: false
+
+res = x + 3 == y;
+print(res);     // expected: true
+
+res = !(x == y);
+print(res);     // expected: true
+
+// && binds tighter than ||: false || (true && true) -> true
+res = false || true && true;
+print(res);     // expected: true
+
+res = (false || true) && false;
+print(res);     // expected: false

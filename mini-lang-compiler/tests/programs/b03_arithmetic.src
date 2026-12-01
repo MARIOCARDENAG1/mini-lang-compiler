@@ -1,0 +1,23 @@
+// b03_arithmetic.src: Precedence, left-associativity, unary minus, and C-style truncation.
+int r;
+
+r = 2 + 3 * 4;
+print(r);       // expected: 14
+
+r = (2 + 3) * 4;
+print(r);       // expected: 20
+
+r = 20 - 5 - 3;
+print(r);       // expected: 12
+
+r = 100 / 10 / 2;
+print(r);       // expected: 5
+
+r = -15 + 5;
+print(r);       // expected: -10
+
+r = -7 / 2;
+print(r);       // expected: -3
+
+r = -7 % 2;
+print(r);       // expected: -1

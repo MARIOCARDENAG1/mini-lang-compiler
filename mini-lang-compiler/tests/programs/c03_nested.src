@@ -1,0 +1,27 @@
+// c03_nested.src: Nested loops and conditionals with inner block scopes.
+int row;
+int col;
+int diag_sum;
+int off_count;
+
+row = 1;
+diag_sum = 0;
+off_count = 0;
+
+while (row <= 3) {
+    col = 1;
+    while (col <= 3) {
+        if (row == col) {
+            int val;
+            val = row * 10;
+            diag_sum = diag_sum + val;
+        } else {
+            off_count = off_count + 1;
+        }
+        col = col + 1;
+    }
+    row = row + 1;
+}
+
+print(diag_sum);    // expected: 60 (10 + 20 + 30)
+print(off_count);   // expected: 6

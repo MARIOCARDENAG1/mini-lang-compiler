@@ -1,0 +1,26 @@
+// c04_short_circuit.src: Short-circuit && and || guarding division by zero.
+int d;
+int n;
+bool ok;
+int count;
+
+d = 0;
+n = 10;
+ok = d != 0 && n / d > 1;   // right side must NOT be evaluated
+print(ok);                  // expected: false
+
+ok = d == 0 || n / d > 1;   // right side must NOT be evaluated
+print(ok);                  // expected: true
+
+count = 0;
+while (d != 0 && n / d > 0) {
+    count = count + 1;
+}
+print(count);               // expected: 0
+
+d = 4;
+while (d != 0 && 20 / d >= 1) {
+    count = count + 1;
+    d = d - 1;
+}
+print(count);               // expected: 4

@@ -1,0 +1,9 @@
+x01_lexical_error.src:3:8: lexical error: unexpected character '@'
+    x = 10 @ 2;
+           ^
+  hint: remove this character or check operator spelling
+x01_lexical_error.src:5:11: lexical error: unexpected character '&'
+    ok = true & false;
+              ^
+  hint: single '&' is not supported; use '&&' for logical AND
+compilation failed in the lexical phase (2 error(s))

@@ -1,0 +1,9 @@
+x03_duplicate_declaration.src:3:1: semantic error: duplicate declaration of 'count' in the same scope (previously declared at 2:1)
+    bool count;
+    ^
+  hint: rename the variable or remove the duplicate declaration
+x03_duplicate_declaration.src:6:5: semantic error: duplicate declaration of 'local_v' in the same scope (previously declared at 5:5)
+    int local_v;
+    ^
+  hint: rename the variable or remove the duplicate declaration
+compilation failed in the semantic phase (2 error(s))

@@ -1,0 +1,30 @@
+// c01_if_else.src: Standalone if, if/else, and chained else-if branches.
+int x;
+int y;
+int z;
+int grade;
+
+x = 3;
+y = 9;
+if (x < y) {
+    z = 1;
+} else {
+    z = 0;
+}
+print(z);       // expected: 1
+
+grade = 85;
+if (grade >= 90) {
+    print(4);
+} else if (grade >= 80) {
+    print(3);   // expected: 3
+} else if (grade >= 70) {
+    print(2);
+} else {
+    print(0);
+}
+
+if (x > 100) {
+    print(999);
+}
+print(42);      // expected: 42

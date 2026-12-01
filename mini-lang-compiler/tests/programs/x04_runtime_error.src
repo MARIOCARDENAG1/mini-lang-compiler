@@ -1,0 +1,9 @@
+int num;
+int den;
+int res;
+
+num = 10;
+den = 0;
+print(num);
+res = num / den;
+print(res);

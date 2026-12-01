@@ -1,0 +1,26 @@
+// i01_primes.src: Trial-division prime finder from 2..30, printing primes then count.
+int candidate;
+int divisor;
+bool is_prime;
+int count;
+
+candidate = 2;
+count = 0;
+
+while (candidate <= 30) {
+    is_prime = true;
+    divisor = 2;
+    while (divisor * divisor <= candidate && is_prime) {
+        if (candidate % divisor == 0) {
+            is_prime = false;
+        }
+        divisor = divisor + 1;
+    }
+    if (is_prime) {
+        print(candidate);   // expected: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
+        count = count + 1;
+    }
+    candidate = candidate + 1;
+}
+
+print(count);               // expected: 10

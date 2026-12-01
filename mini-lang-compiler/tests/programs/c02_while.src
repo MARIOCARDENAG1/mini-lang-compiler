@@ -1,0 +1,22 @@
+// c02_while.src: Summation loop, countdown, and zero-iteration while (false).
+int i;
+int acc;
+
+i = 1;
+acc = 0;
+while (i <= 5) {
+    acc = acc + i;
+    i = i + 1;
+}
+print(acc);     // expected: 15
+
+while (false) {
+    acc = 999;
+}
+print(acc);     // expected: 15
+
+i = 3;
+while (i > 0) {
+    print(i);   // expected: 3, 2, 1
+    i = i - 1;
+}

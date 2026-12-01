@@ -1,0 +1,18 @@
+// b02_assignments.src: Assignments, variable copies, and updates.
+int a;
+int x;
+bool ok;
+
+a = 7;
+x = a + 3;
+print(x);       // expected: 10
+
+a = x;
+x = 25;
+print(a);       // expected: 10
+print(x);       // expected: 25
+
+ok = true;
+print(ok);      // expected: true
+ok = false;
+print(ok);      // expected: false

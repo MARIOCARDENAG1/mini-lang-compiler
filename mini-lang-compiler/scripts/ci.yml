@@ -1,0 +1,36 @@
+name: Mini-Lang Compiler CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: 1. Run per-phase unit tests (38 tests)
+        run: python -m unittest discover -s tests/unit -v
+
+      - name: 2. Run end-to-end golden test suite (16 programs)
+        run: python scripts/run_tests.py
+
+      - name: 3. Verify conflict-free LL(1) grammar
+        run: python scripts/ll1_check.py docs/grammar.txt
+
+      - name: 4. Run full demo pipeline smoke check
+        run: python scripts/minilangc.py examples/pdf_example.src -o build/demo
